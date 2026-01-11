@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-## [ ] Track: MVP 開発: 四則演算が可能なコア電卓機能と UI の構築
-*Link: [./conductor/tracks/$TRACK_ID/](./conductor/tracks/$TRACK_ID/)*
+## [x] Track: MVP 開発: 四則演算が可能なコア電卓機能と UI の構築
+*Link: [./conductor/tracks/mvp_calculator_20260111/](./conductor/tracks/mvp_calculator_20260111/)*
