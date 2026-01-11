@@ -62,12 +62,13 @@ class CalculatorUI:
 
                 # 数値表示ディスプレイ
                 display_container_classes = (
-                    "w-full bg-white dark:bg-slate-900 p-4 mb-4 rounded "
-                    "text-right border dark:border-slate-700"
+                    "w-full bg-slate-100 dark:bg-slate-900 p-4 mb-4 rounded "
+                    "text-right border border-slate-300 dark:border-slate-700"
                 )
                 with ui.element("div").classes(display_container_classes):
                     self.display_label = ui.label("0").classes(
-                        "text-4xl font-mono overflow-hidden whitespace-nowrap"
+                        "text-4xl font-mono text-slate-900 dark:text-slate-100 "
+                        "overflow-hidden whitespace-nowrap"
                     )
                     self.display_label.tooltip(
                         "Calculator.display_value の値を反映しています"
@@ -138,7 +139,7 @@ class CalculatorUI:
                 on_click=lambda _, btn_l=label: self._handle_click(btn_l),
             )
             .classes("h-12 text-xl font-bold rounded-lg shadow")
-            .props(f"color={color}")
+                        .props(f"color='orange-6' text-color='black'")
         )
 
         # 教育的機能: 対応するメソッドをツールチップで表示
@@ -187,6 +188,7 @@ class CalculatorUI:
         # 計算結果とデバッグ情報を UI に反映
         if self.display_label:
             self.display_label.set_text(self.calc.display_value)
+            ui.update(self.display_label)
         self._update_debug_info()
 
     def _update_debug_info(self) -> None:
@@ -223,5 +225,5 @@ def main() -> None:
     ui.run(title="NiceGUI Calculator", port=8080, show=False)
 
 
-if __name__ in {"__main__", "nicegui"}:
+if __name__ in {"__main__", "__mp_main__"}:
     main()
