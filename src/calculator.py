@@ -15,6 +15,21 @@ class Calculator:
         self._waiting_for_operand: bool = False
         logger.info("Calculator initialized")
 
+    @property
+    def current_value(self) -> float | None:
+        """現在の保持されている値"""
+        return self._current_value
+
+    @property
+    def operator(self) -> str | None:
+        """現在の演算子"""
+        return self._operator
+
+    @property
+    def waiting_for_operand(self) -> bool:
+        """次の入力を待機している状態か"""
+        return self._waiting_for_operand
+
     def input_number(self, number: str) -> None:
         """
         数値を入力します。
@@ -70,7 +85,6 @@ class Calculator:
     def _calculate_intermediate(self) -> None:
         """
         連続して演算子が押された場合に中間結果を計算します。
-        例: 1 + 2 + と押された場合、2つ目の + が押された時点で 3 を算出します。
         """
         self._perform_calculation()
         try:

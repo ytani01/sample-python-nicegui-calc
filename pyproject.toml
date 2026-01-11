@@ -32,3 +32,12 @@ disallow_untyped_defs = true
 check_untyped_defs = true
 explicit_package_bases = true
 namespace_packages = true
+
+[tool.basedpyright]
+typeCheckingMode = "standard"
+pythonVersion = "3.13"
+pythonPlatform = "Linux"
+reportUnusedCallResult = "none"
+reportAny = "none"
+reportUnknownMemberType = "none"
+reportPrivateUsage = "warning" # テストでの使用を警告として残すか、必要なら none にする

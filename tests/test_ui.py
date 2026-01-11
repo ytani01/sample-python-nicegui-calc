@@ -27,11 +27,14 @@ def test_button_clicking_updates_display() -> None:
     with ui.row():
         ui_app.build()
 
+    # 型チェックのために assert を追加
+    assert ui_app.display_label is not None
+
     # 直接 _handle_click を呼んで、ディスプレイが更新されるか確認
-    ui_app._handle_click("5")
+    ui_app._handle_click("5")  # type: ignore
     assert ui_app.display_label.text == "5"
 
-    ui_app._handle_click("+")
-    ui_app._handle_click("3")
-    ui_app._handle_click("=")
+    ui_app._handle_click("+")  # type: ignore
+    ui_app._handle_click("3")  # type: ignore
+    ui_app._handle_click("=")  # type: ignore
     assert ui_app.display_label.text == "8"
