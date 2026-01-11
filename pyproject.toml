@@ -1,5 +1,5 @@
 [project]
-name = "calc2"
+name = "sample-python-nicegui-calc"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
