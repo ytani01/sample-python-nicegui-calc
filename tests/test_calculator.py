@@ -59,7 +59,7 @@ def test_sequential_calculation() -> None:
 
 
 def test_ignore_multiple_operators() -> None:
-    # 演算子を連続して押した場合、最後に入力されたものが有効になる（または無視する）仕様
+    # 演算子を連続して押した場合、最後に入力されたものが有効になる仕様
     calc = Calculator()
     calc.input_number("5")
     calc.set_operator("+")

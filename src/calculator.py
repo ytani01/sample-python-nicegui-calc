@@ -67,7 +67,9 @@ class Calculator:
             logger.error(f"Invalid display value: {self.display_value}")
 
         self._waiting_for_operand = True
-        logger.info(f"Operator set: {operator}, Current Value: {self._current_value}")
+        logger.info(
+            f"Operator set: {operator}, Current Value: {self._current_value}"
+        )
 
     def calculate(self) -> None:
         """

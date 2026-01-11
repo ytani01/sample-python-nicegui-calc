@@ -1,6 +1,7 @@
 """
 NiceGUI Calculator - 学習用サンプルプロジェクト
-Python 3.13 + NiceGUI で構築された、モダンなWeb電卓アプリのメインモジュールです。
+Python 3.13 + NiceGUI で構築された、モダンな
+Web電卓アプリのメインモジュールです。
 """
 
 from loguru import logger
@@ -12,7 +13,8 @@ from src.calculator import Calculator
 class CalculatorUI:
     """
     NiceGUI を使用した電卓の UI コンポーネントを構築・管理するクラス。
-    レイアウトの構築、ボタンのクリックイベントの処理、および UI の更新を担当します。
+    レイアウトの構築、ボタンのクリックイベントの処理、
+    および UI の更新を担当します。
     """
 
     calc: Calculator
@@ -40,42 +42,65 @@ class CalculatorUI:
         Web アプリケーション全体の UI レイアウトを構築します。
         """
         with ui.column().classes("w-full items-center py-10"):
-            # メメインパネル
-            with ui.card().classes("w-80 shadow-2xl p-4 bg-slate-100 dark:bg-slate-800"):
+            # メインパネル
+            card_cls = "w-80 shadow-2xl p-4 bg-slate-100 dark:bg-slate-800"
+            with ui.card().classes(card_cls):
                 with ui.row().classes("w-full justify-between items-center"):
-                    ui.label("NiceGUI Calculator").classes("text-sm font-bold opacity-50")
+                    ui.label("NiceGUI Calculator").classes(
+                        "text-sm font-bold opacity-50"
+                    )
 
-                    # 教育的機能: 内部エンジンの状態を確認するためのデバッグスイッチ
+                    # 教育的機能: 内部エンジンの状態を確認するためのスイッチ
                     ui.switch(
                         "Debug",
-                        on_change=lambda e: self.debug_panel.set_visibility(e.value) if self.debug_panel else None,
+                        on_change=lambda e: (
+                            self.debug_panel.set_visibility(e.value)
+                            if self.debug_panel
+                            else None
+                        ),
                     ).classes("scale-75").props("dense")
 
                 # 数値表示ディスプレイ
                 display_container_classes = (
-                    "w-full bg-white dark:bg-slate-900 p-4 mb-4 rounded text-right border dark:border-slate-700"
+                    "w-full bg-white dark:bg-slate-900 p-4 mb-4 rounded "
+                    "text-right border dark:border-slate-700"
                 )
                 with ui.element("div").classes(display_container_classes):
-                    self.display_label = ui.label("0").classes("text-4xl font-mono overflow-hidden whitespace-nowrap")
-                    self.display_label.tooltip("Calculator.display_value の値を反映しています")
+                    self.display_label = ui.label("0").classes(
+                        "text-4xl font-mono overflow-hidden whitespace-nowrap"
+                    )
+                    self.display_label.tooltip(
+                        "Calculator.display_value の値を反映しています"
+                    )
 
                 # ボタン配置の構築
                 self._build_buttons()
 
             # デバッグパネル（初期は非表示）
-            debug_panel_classes = "w-80 mt-4 bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800"
+            debug_panel_classes = (
+                "w-80 mt-4 bg-amber-50 dark:bg-amber-900/20 "
+                "border-amber-200 dark:border-amber-800"
+            )
             with ui.card().classes(debug_panel_classes) as self.debug_panel:
                 self.debug_panel.set_visibility(False)
-                ui.label("Engine State (内部状態)").classes("text-xs font-bold text-amber-600")
+                ui.label("Engine State (内部状態)").classes(
+                    "text-xs font-bold text-amber-600"
+                )
                 self.debug_label = ui.label("").classes(
-                    "text-[10px] font-mono whitespace-pre text-amber-800 dark:text-amber-200"
+                    "text-[10px] font-mono whitespace-pre "
+                    "text-amber-800 dark:text-amber-200"
                 )
                 self._update_debug_info()
 
             # 計算履歴のエクスパンダブル
-            with ui.expansion("計算履歴", icon="history").classes("w-80 mt-4"):
+            history_cls = "w-80 mt-4"
+            with ui.expansion("計算履歴", icon="history").classes(
+                history_cls
+            ):
                 self.history_column = ui.column().classes("w-full gap-1")
-                self.history_placeholder = ui.label("履歴はここに表示されます").classes("text-xs italic opacity-50")
+                self.history_placeholder = ui.label(
+                    "履歴はここに表示されます"
+                ).classes("text-xs italic opacity-50")
 
     def _build_buttons(self) -> None:
         """電卓のボタンをグリッド状に配置します。"""
@@ -96,7 +121,7 @@ class CalculatorUI:
         個別のボタンを作成し、デザインとクリックイベントを設定します。
 
         Args:
-            label: ボタンに表示する文字（"0"-"9", "+", "-", "*", "/", "=", "C"）
+            label: ボタンの文字（"0"-"9", "+", "-", "*", "/", "=", "C"）
         """
         if label.isdigit():
             color = "grey-7"
@@ -107,15 +132,21 @@ class CalculatorUI:
         else:
             color = "warning"
 
-        (
-            ui.button(label, on_click=lambda _: self._handle_click(label))
+        btn = (
+            ui.button(
+                label,
+                on_click=lambda _, btn_l=label: self._handle_click(btn_l),
+            )
             .classes("h-12 text-xl font-bold rounded-lg shadow")
             .props(f"color={color}")
-            .tooltip(f"Calculator.{self._get_method_name(label)}() を呼び出して処理します")
         )
 
+        # 教育的機能: 対応するメソッドをツールチップで表示
+        method = self._get_method_name(label)
+        btn.tooltip(f"Calculator.{method}() を呼び出して処理します")
+
     def _get_method_name(self, label: str) -> str:
-        """ボタンラベルから対応するメソッド名を返します（ツールチップ表示用）。"""
+        """対応するメソッド名を返します。"""
         if label.isdigit():
             return "input_number"
         if label == "C":
@@ -127,9 +158,6 @@ class CalculatorUI:
     def _handle_click(self, label: str) -> None:
         """
         ボタンがクリックされた時のメインの処理フローです。
-
-        Args:
-            label: クリックされたボタンのラベル
         """
         logger.debug(f"Button clicked: {label}")
 
@@ -141,9 +169,13 @@ class CalculatorUI:
             elif label == "=":
                 # 履歴用の文字列表現を作成
                 if self.calc.operator:
-                    formula = f"{self.calc.current_value} {self.calc.operator} {self.calc.display_value}"
+                    formula = (
+                        f"{self.calc.current_value} {self.calc.operator} "
+                        f"{self.calc.display_value}"
+                    )
                     self.calc.calculate()
-                    self._add_to_history(f"{formula} = {self.calc.display_value}")
+                    result_msg = f"{formula} = {self.calc.display_value}"
+                    self._add_to_history(result_msg)
                 else:
                     self.calc.calculate()
             else:
@@ -170,15 +202,16 @@ class CalculatorUI:
     def _add_to_history(self, entry: str) -> None:
         """
         計算履歴リストに新しい項目を追加します。
-
-        Args:
-            entry: 履歴に表示する数式文字列
         """
         if self.history_column:
             if self.history_placeholder:
                 self.history_placeholder.set_visibility(False)
             with self.history_column:
-                ui.label(entry).classes("text-sm font-mono border-b dark:border-slate-700 w-full py-1")
+                cls = (
+                    "text-sm font-mono border-b dark:border-slate-700 "
+                    "w-full py-1"
+                )
+                ui.label(entry).classes(cls)
         logger.info(f"History added: {entry}")
 
 
